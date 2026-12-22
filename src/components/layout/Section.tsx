@@ -9,15 +9,16 @@ interface SectionProps {
   children?: ReactNode;
   className?: string;
   muted?: boolean;
+  center?: boolean;
   id?: string;
 }
 
-export function Section({ eyebrow, title, intro, children, className, muted, id }: SectionProps) {
+export function Section({ eyebrow, title, intro, children, className, muted, center, id }: SectionProps) {
   return (
     <section id={id} className={cn("py-16 sm:py-24", muted && "bg-secondary", className)}>
       <Container>
         {(eyebrow || title || intro) && (
-          <header className="mb-10 max-w-2xl">
+          <header className={cn("mb-10 max-w-2xl", center && "mx-auto text-center")}>
             {eyebrow && (
               <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-muted-foreground">{eyebrow}</p>
             )}
