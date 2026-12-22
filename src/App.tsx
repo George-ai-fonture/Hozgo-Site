@@ -13,6 +13,7 @@ import Contact from "@/pages/Contact";
 import Support from "@/pages/Support";
 import Terms from "@/pages/Terms";
 import Privacy from "@/pages/Privacy";
+import Download from "@/pages/Download";
 import NotFound from "@/pages/NotFound";
 
 export default function App() {
@@ -33,6 +34,7 @@ export default function App() {
           <Route path="/support" element={<Support />} />
           <Route path="/terms" element={<Terms />} />
           <Route path="/privacy" element={<Privacy />} />
+          <Route path="/download" element={<Download />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
