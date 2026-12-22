@@ -47,6 +47,23 @@ function OfficialBadges({ platform, className }: { platform: Platform; className
   );
 }
 
+// Same trust mark as the app's TrustBadge: dark pill, thin border, green shield-and-tick (#4ade80 on dark).
+function TrustRow({ className }: { className?: string }) {
+  return (
+    <ul className={cn("flex flex-wrap justify-center gap-2", className)}>
+      {["Trusted", "Verified", "Safe"].map((t) => (
+        <li
+          key={t}
+          className="inline-flex h-8 items-center gap-1.5 rounded-full border border-white/15 bg-[#111] px-3.5 text-sm font-medium text-white"
+        >
+          <ShieldCheck aria-hidden="true" className="h-4 w-4 shrink-0 text-[#4ade80]" strokeWidth={2} />
+          {t}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function Phone({ src, alt, className }: { src: string; alt: string; className?: string }) {
   return (
     <div
@@ -118,40 +135,32 @@ export default function Download() {
       />
 
       <section className="overflow-hidden bg-black text-white">
-        <Container className="grid gap-12 py-14 sm:py-20 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-16">
-          <div>
-            <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-white/60">GET THE APP</p>
-            <h1 className="text-4xl leading-tight sm:text-5xl">Horse transport you can trust.</h1>
-            <p className="mt-5 max-w-xl text-base text-white/80 sm:text-lg">
-              Request a quote, compare offers from verified transporters and pay securely, all in the HOZGO app.
-            </p>
-            <OfficialBadges platform={platform} className="mt-8" />
-            <ul className="mt-8 flex flex-wrap gap-2 text-sm text-white/80">
-              {["Trusted", "Verified", "Safe"].map((t) => (
-                <li key={t} className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1">
-                  <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-                  {t}
-                </li>
-              ))}
-            </ul>
-          </div>
+        <Container className="flex flex-col items-center py-14 text-center sm:py-20">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-white/60">GET THE APP</p>
+          <h1 className="max-w-3xl text-4xl leading-tight sm:text-5xl lg:text-6xl">Horse transport you can trust.</h1>
+          <p className="mt-5 max-w-xl text-base text-white/80 sm:text-lg">
+            Request a quote, compare offers from verified transporters and pay securely, all in the HOZGO app.
+          </p>
+          <TrustRow className="mt-6" />
+          <OfficialBadges platform={platform} className="mt-8 justify-center" />
 
-          <div className="relative mx-auto flex w-full max-w-[460px] justify-center">
+          <div className="relative mt-14 flex w-full max-w-[640px] items-end justify-center gap-4 sm:gap-6">
             <Phone
               src="/download/screen-price.jpg"
               alt="HOZGO app Get a price screen"
-              className="absolute right-0 top-10 hidden w-[52%] rotate-[6deg] opacity-90 sm:block"
+              className="hidden w-[30%] translate-y-6 -rotate-[5deg] opacity-90 sm:block"
             />
+            <Phone src="/download/screen-home.jpg" alt="HOZGO app welcome screen" className="relative z-10 w-[64%] sm:w-[36%]" />
             <Phone
-              src="/download/screen-home.jpg"
-              alt="HOZGO app welcome screen"
-              className="relative w-[64%] sm:-translate-x-[18%] sm:-rotate-[3deg]"
+              src="/download/screen-how.jpg"
+              alt="HOZGO app How HOZGO Works screen"
+              className="hidden w-[30%] translate-y-6 rotate-[5deg] opacity-90 sm:block"
             />
           </div>
         </Container>
       </section>
 
-      <Section eyebrow="HOW IT WORKS" title="From download to booked in three steps.">
+      <Section center eyebrow="HOW IT WORKS" title="From download to booked in three steps.">
         <div className="grid gap-10 md:grid-cols-3">
           {STEPS.map((s) => (
             <div key={s.n} className="flex flex-col items-center text-center">
@@ -166,10 +175,10 @@ export default function Download() {
         </div>
       </Section>
 
-      <Section muted eyebrow="WHY HOZGO" title="Built by two working transporters.">
+      <Section center muted eyebrow="WHY HOZGO" title="Built by two working transporters.">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {FEATURES.map(({ icon: Icon, title, text }) => (
-            <div key={title} className="card-premium p-6">
+            <div key={title} className="card-premium flex flex-col items-center p-6 text-center">
               <Icon className="h-6 w-6" aria-hidden="true" />
               <h3 className="mt-4 text-sm font-semibold tracking-widest">{title}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{text}</p>
